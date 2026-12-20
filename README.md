@@ -28,7 +28,7 @@ irm "https://raw.githubusercontent.com/kilawhy/ruin/main/run.ps1" | iex
 
 ## What it does
 
-You run it on the PC being checked. It scans, then gives you one offline HTML report that shows what it found, where, when, and why it matters. It never deletes or changes anything.
+You run it on the PC being checked. It scans, then gives you one offline HTML report that shows what it found, where, when, and why it matters. It never deletes or changes anything!
 
 - Checks Minecraft files, the running game, Windows history, 2-PC proxy indicators, and signs of cleanup or tampering
 - Weighs findings against each other and shows a confidence level on every one
