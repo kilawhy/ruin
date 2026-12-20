@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Stop"
 
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
 
@@ -11,7 +11,6 @@ Invoke-WebRequest -Uri $bootstrap -OutFile $tmp -UseBasicParsing
 
 try {
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $tmp -ManifestUrl $manifest @args
-    exit $LASTEXITCODE
 } finally {
     Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
 }
