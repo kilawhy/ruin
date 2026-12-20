@@ -52,8 +52,6 @@ flowchart LR
     H --> I["Sealed HTML report"]
 ```
 
-The four stages only ever move forward.
-
 ### Standard mode
 
 Looks at the PC as it is and leaves the game open.
