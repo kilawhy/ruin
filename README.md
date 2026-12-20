@@ -17,10 +17,10 @@
 
 You run it on the PC being checked. It scans, then gives you one offline HTML report that shows what it found, where, when, and why it matters. It never deletes or changes anything.
 
-- Checks Minecraft files, the running game, Windows history and signs of cleanup or tampering
+- Checks Minecraft files, the running game, Windows history, 2-PC proxy indicators, and signs of cleanup or tampering
 - Weighs findings against each other and shows a confidence level on every one
 - Saves a single report file you can open anywhere, with no internet needed
-- Pure black interface that stays on top so it doesn't get lost behind Discord or the game
+- Minimal dark interface that stays on top so it doesn't get lost behind Discord or the game
 
 ---
 
@@ -74,7 +74,7 @@ flowchart TD
     R --> C["Windows history<br/>runs, downloads, deletions"]
     R --> D["Tampering<br/>cleanup and log edits"]
     R --> E["Environment<br/>fresh installs, VMs"]
-    R --> F["Peripherals<br/>input software and macros"]
+    R --> F["Peripherals & Network<br/>input software, macros, 2-PC proxies"]
     R --> G["Accounts<br/>public usernames and UUIDs"]
 ```
 
@@ -97,6 +97,7 @@ flowchart LR
 ```
 
 - Verdict and score at the top, with the reasoning behind it
+- Grouped & sortable detections (`Severity`, `In game first`, `No instance first`, `Confidence`, `Name`)
 - Every finding expands to show its evidence
 - Search, severity filters and a timeline of what happened before the scan
 - Comparison against the last scan from the same PC
@@ -109,7 +110,18 @@ flowchart LR
 
 **Needs:** Windows 10 or 11, 64-bit. Admin is optional but gives much better coverage. Use the **Admin** button in the top bar to relaunch elevated.
 
-1. Download `MCScan-<version>-win-x64.zip` and `SHA256SUMS.txt` from **Releases**.
+### Option A — One-line PowerShell (recommended)
+
+```powershell
+$env:MCSCAN_MANIFEST_URL = "https://github.com/kilawhy/ruin-releases/releases/latest/download/release-manifest.json"
+irm "https://raw.githubusercontent.com/kilawhy/ruin-releases/main/install-and-run.ps1" | iex
+```
+
+Automatically verifies the ZIP SHA-256, installs Microsoft VC++ x64 Redistributable if missing (signature-verified), runs a startup self-test, and launches RUIN.
+
+### Option B — Manual download
+
+1. Download `MCScan-2.0.0-win-x64.zip` and `SHA256SUMS.txt` from [Releases](https://github.com/kilawhy/ruin-releases/releases).
 2. Verify the download:
    ```powershell
    Get-FileHash .\MCScan-2.0.0-win-x64.zip -Algorithm SHA256
@@ -124,7 +136,7 @@ flowchart LR
 ## Privacy
 
 - No files are uploaded. Ever.
-- No passwords, tokens or cookies are read. For accounts it only reads public usernames and UUIDs.
+- No passwords, tokens or cookies are read. For accounts it only reads public usernames, UUIDs, and public avatars.
 - Reports stay on the PC unless you share them.
 - Network use is optional: mod hash lookups against official sites and verified rule updates. Only hashes are sent.
 
@@ -158,7 +170,7 @@ flowchart LR
 > [!WARNING]
 > **Use at your own risk.**
 >
-> **earlystream** and **kilawhy** take **no responsibility** for anything that happens because of RUIN. That includes damage, data loss, system issues, false positives, false negatives, bans, account actions, disputes, or any other outcome of using or misusing the scanner.
+> **earlystream**, **str4nge**, and **kilawhy** take **no responsibility** for anything that happens because of RUIN. That includes damage, data loss, system issues, false positives, false negatives, bans, account actions, disputes, or any other outcome of using or misusing the scanner.
 >
 > RUIN is provided **"as is"**, with no warranty. Any decision made from its output is yours alone.
 
@@ -169,20 +181,20 @@ flowchart LR
 > [!CAUTION]
 > **All rights reserved. No reverse engineering. No reuse without permission.**
 >
-> Copyright © **earlystream** and **kilawhy**.
+> Copyright © **earlystream**, **str4nge**, and **kilawhy**.
 >
-> Without written permission from **earlystream** or **kilawhy**, you may not:
+> Without written permission from **earlystream**, **str4nge**, or **kilawhy**, you may not:
 > - reverse engineer, decompile, disassemble, unpack or dump RUIN, or try to extract its code, rules or logic
 > - copy, modify or reuse any part of RUIN in another project, product or service
 > - redistribute, resell, mirror or rebrand RUIN
 >
 > Downloading or running RUIN does not grant any of these rights.
-> To ask for permission, contact **earlystream** or **kilawhy**.
+> To ask for permission, contact **earlystream**, **str4nge**, or **kilawhy**.
 
 ---
 
 <div align="center">
 
-Made by **earlystream** and **kilawhy**
+Made by **earlystream**, **str4nge**, and **kilawhy**
 
 </div>
