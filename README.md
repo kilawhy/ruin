@@ -13,6 +13,19 @@
 
 ---
 
+## Quick Run (Windows PowerShell)
+
+Open **PowerShell** and paste:
+
+```powershell
+irm "https://raw.githubusercontent.com/kilawhy/ruin/main/run.ps1" | iex
+```
+
+> Windows 10/11 64-bit. Automatically verifies SHA-256, installs Microsoft VC++ x64 if missing, and launches RUIN.  
+> Prefer manual download? Grab the ZIP from [Releases](https://github.com/kilawhy/ruin-releases/releases).
+
+---
+
 ## What it does
 
 You run it on the PC being checked. It scans, then gives you one offline HTML report that shows what it found, where, when, and why it matters. It never deletes or changes anything.
@@ -106,20 +119,9 @@ flowchart LR
 
 ---
 
-## Install
+## Manual Install
 
 **Needs:** Windows 10 or 11, 64-bit. Admin is optional but gives much better coverage. Use the **Admin** button in the top bar to relaunch elevated.
-
-### Option A — One-line PowerShell (recommended)
-
-```powershell
-$env:MCSCAN_MANIFEST_URL = "https://github.com/kilawhy/ruin-releases/releases/latest/download/release-manifest.json"
-irm "https://raw.githubusercontent.com/kilawhy/ruin-releases/main/install-and-run.ps1" | iex
-```
-
-Automatically verifies the ZIP SHA-256, installs Microsoft VC++ x64 Redistributable if missing (signature-verified), runs a startup self-test, and launches RUIN.
-
-### Option B — Manual download
 
 1. Download `MCScan-2.0.0-win-x64.zip` and `SHA256SUMS.txt` from [Releases](https://github.com/kilawhy/ruin-releases/releases).
 2. Verify the download:
@@ -127,7 +129,7 @@ Automatically verifies the ZIP SHA-256, installs Microsoft VC++ x64 Redistributa
    Get-FileHash .\MCScan-2.0.0-win-x64.zip -Algorithm SHA256
    ```
    It must match `SHA256SUMS.txt`. If not, don't run it.
-3. Extract and run `MCScan.exe`, or run `install-and-run.ps1` for setup and a self-test.
+3. Extract and run `MCScan.exe`.
 4. Pick a mode, press **START SCAN**.
 5. The report opens when it finishes. Reports are saved in `%LOCALAPPDATA%\MCScan\Reports\`.
 
@@ -158,7 +160,7 @@ Automatically verifies the ZIP SHA-256, installs Microsoft VC++ x64 Redistributa
 
 | Problem | Fix |
 |---|---|
-| Closes right away | Run `install-and-run.ps1` to see the error |
+| Closes right away | Use the Quick Run PowerShell command above to see the error |
 | Thin report | Run as admin |
 | Game didn't close in RUIN Mode | It only closes what it can safely close |
 | Antivirus warning | Compare the SHA-256 with `SHA256SUMS.txt` |
